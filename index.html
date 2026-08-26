@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>SPACE BATTLE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Onde o Three.js vai renderizar o jogo -->
+  <div id="game-container"></div>
+
+  <!-- ===================== HUD (durante o jogo) ===================== -->
+  <div id="hud" class="hidden">
+    <div class="hud-top-left">
+      <div class="hud-label">ESCUDO</div>
+      <div class="shield-bar-track">
+        <div id="shield-bar-fill" class="shield-bar-fill"></div>
+      </div>
+      <div id="shield-value" class="hud-value">100%</div>
+    </div>
+
+    <div class="hud-top-right">
+      <div class="hud-stat">
+        <span class="hud-label">PONTOS</span>
+        <span id="score-value" class="hud-value">0000</span>
+      </div>
+      <div class="hud-stat">
+        <span class="hud-label">INIMIGOS</span>
+        <span id="kills-value" class="hud-value">00</span>
+      </div>
+    </div>
+
+    <div class="hud-bottom-left" id="speed-readout">
+      <span class="hud-label">VELOCIDADE</span>
+      <div class="speed-bar-track"><div id="speed-bar-fill" class="speed-bar-fill"></div></div>
+    </div>
+
+    <div class="hud-hint" id="hud-hint">WASD MOVER · MOUSE MIRAR · ESPAÇO / CLIQUE ATIRAR</div>
+
+    <!-- Mira central -->
+    <div class="crosshair">
+      <div class="crosshair-line horizontal"></div>
+      <div class="crosshair-line vertical"></div>
+      <div class="crosshair-ring"></div>
+      <div class="crosshair-dot"></div>
+    </div>
+
+    <div id="hit-flash"></div>
+    <div id="damage-vignette"></div>
+  </div>
+
+  <!-- ===================== TELA INICIAL ===================== -->
+  <div id="start-screen" class="screen">
+    <div class="screen-inner">
+      <div class="eyebrow">COMBATE ESTELAR · SETOR 7</div>
+      <h1 class="title">SPACE<span>BATTLE</span></h1>
+      <p class="subtitle">Assuma os controles do seu caça e destrua a frota inimiga sobre a superfície da megaestrutura.</p>
+
+      <button id="start-button" class="btn-primary">INICIAR MISSÃO</button>
+      <div class="press-enter">Pressione <span>ENTER</span> ou clique para iniciar</div>
+
+      <div class="controls-legend">
+        <div class="legend-item"><span class="key">W A S D</span> mover a nave</div>
+        <div class="legend-item"><span class="key">MOUSE</span> mirar / direção</div>
+        <div class="legend-item"><span class="key">ESPAÇO</span> / <span class="key">CLIQUE</span> atirar</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== TELA DE GAME OVER ===================== -->
+  <div id="gameover-screen" class="screen hidden">
+    <div class="screen-inner">
+      <div class="eyebrow eyebrow-alert">NAVE DESTRUÍDA</div>
+      <h1 class="title title-small">FIM DE JOGO</h1>
+      <div class="final-stats">
+        <div class="final-stat">
+          <div class="final-stat-label">PONTUAÇÃO FINAL</div>
+          <div id="final-score" class="final-stat-value">0000</div>
+        </div>
+        <div class="final-stat">
+          <div class="final-stat-label">INIMIGOS ABATIDOS</div>
+          <div id="final-kills" class="final-stat-value">00</div>
+        </div>
+      </div>
+      <button id="restart-button" class="btn-primary">JOGAR NOVAMENTE</button>
+    </div>
+  </div>
+
+  <div id="loading-screen">
+    <div class="loading-text">CARREGANDO SETOR...</div>
+  </div>
+
+  <!-- Three.js via CDN (build r128, global THREE, sem módulos) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
